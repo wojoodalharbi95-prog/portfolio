@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js" data-title-en="Python for Finance: Data Cleaning, Monte Carlo, Optimisation, Forecasting | Wojood Alharbi" data-title-ar="Python والأتمتة المالية | وجود الحربي">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for Finance: Data Cleaning, Monte Carlo, Optimisation, Forecasting | Wojood Alharbi</title>
+<meta name="description" content="Tested Python projects for finance: general-ledger cleaning and exception reporting, automated ratio reports, Monte Carlo simulation of EBIT with hedging, portfolio optimisation and seasonal revenue forecasting.">
+<meta name="author" content="Wojood Alharbi">
+<link rel="canonical" href="https://www.wojoodalharbi.com/python.html">
+<link rel="alternate" hreflang="en" href="https://www.wojoodalharbi.com/python.html">
+<link rel="alternate" hreflang="ar" href="https://www.wojoodalharbi.com/python.html?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://www.wojoodalharbi.com/python.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wojood Alharbi — Financial Analysis &amp; Business Intelligence">
+<meta property="og:title" content="Python for Finance: Data Cleaning, Monte Carlo, Optimisation, Forecasting | Wojood Alharbi">
+<meta property="og:description" content="Tested Python projects for finance: general-ledger cleaning and exception reporting, automated ratio reports, Monte Carlo simulation of EBIT with hedging, portfolio optimisation and seasonal revenue forecasting.">
+<meta property="og:url" content="https://www.wojoodalharbi.com/python.html">
+<meta property="og:image" content="https://www.wojoodalharbi.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/almarai-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" aria-label="Wojood Alharbi · وجود الحربي"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="10" fill="#0B1F3A"/><path d="M12.00 20.50 L21.50 44.50 L31.50 29.50 L41.50 44.00 L49.82 21.92" fill="none" stroke="#D6BE97" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M53.00 13.50 L55.47 25.65 L43.12 21.00 Z" fill="#D6BE97" stroke="#D6BE97" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 52 H52" stroke="#B08D57" stroke-width="2" stroke-linecap="round"/></svg></span><span><span lang="en">Wojood Alharbi</span><span lang="ar">وجود الحرـبي</span><small><span lang="en">Financial Analysis &amp; Business Intelligence</span><span lang="ar">التحليل المالي وذكاء الأعمال</span></small></span></a><nav class="nav" id="nav" aria-label="Main"><a href="about.html"><span lang="en">About</span><span lang="ar">نبذة</span></a><a href="projects.html"><span lang="en">Projects</span><span lang="ar">مشاريعي</span></a><a href="lab.html"><span lang="en">Modeling Lab</span><span lang="ar">مختبر النمذجة</span></a><a href="tools.html"><span lang="en">Tools</span><span lang="ar">الأدوات</span></a><a href="dashboards.html"><span lang="en">Dashboards</span><span lang="ar">اللوحات</span></a><a href="insights.html"><span lang="en">Insights</span><span lang="ar">المقالات</span></a><details><summary><span lang="en">More</span><span lang="ar">المزيد</span></summary><div class="dd"><a href="research.html"><span lang="en">Research library</span><span lang="ar">مكتبة الأبحاث</span></a><a href="strategic-finance.html"><span lang="en">Strategic finance &amp; FP&amp;A</span><span lang="ar">التمويل الاستراتيجي والتخطيط المالي</span></a><a href="projects/risk-governance-controls.html"><span lang="en">GRC, risk &amp; controls</span><span lang="ar">الحوكمة والمخاطر والرقابة</span></a><a href="projects/public-sector-ipsas.html"><span lang="en">Public sector &amp; IPSAS</span><span lang="ar">القطاع العام وIPSAS</span></a><a href="investment-research.html"><span lang="en">Investment research</span><span lang="ar">البحث الاستثماري</span></a><a href="python.html"><span lang="en">Python &amp; automation</span><span lang="ar">Python والأتمتة</span></a><a href="glossary.html"><span lang="en">Financial glossary</span><span lang="ar">مسرد المصطلحات المالية</span></a></div></details><a href="contact.html"><span lang="en">Contact</span><span lang="ar">تواصل</span></a><a href="cv/Wojood-Alharbi-CV-EN.pdf" lang="en" data-dl>CV</a><a href="cv/Wojood-Alharbi-CV-AR.pdf" lang="ar" data-dl>السيرة الذاتية</a></nav><button class="lang" type="button" data-lang-toggle><span lang="en">العربية</span><span lang="ar">English</span></button><button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button></div></header>
+<main id="main">
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html"><span lang="en">Home</span><span lang="ar">الرئيسية</span></a> / Python</div><span class="badge"><span lang="en">Python &amp; financial automation</span><span lang="ar">Python والأتمتة المالية</span></span><h1><span lang="en">Tested code for the repetitive parts of finance.</span><span lang="ar">كود مختبر للأجزاء المتكررة من العمل المالي.</span></h1><p lang="en" class="lead">Five scripts that clean, report, simulate, optimise and forecast, plus the test suite that validates them and the site's calculators. Each shows its input, output, the result of an actual run and what it means.</p><p lang="ar" class="lead">خمسة سكربتات للتنظيف والتقارير والمحاكاة والتحسين والتوقع، إضافة إلى حزمة الاختبارات التي تتحقق منها ومن حاسبات الموقع. يعرض كلٌّ منها مدخلاته ومخرجاته ونتيجة تشغيل فعلي ومعناها.</p></div></section><nav class="subnav" aria-label="Sections"><div class="wrap"><a href="#cleaning"><span lang="en">General-ledger…</span><span lang="ar">تنظيف…</span></a><a href="#ratios"><span lang="en">Automated…</span><span lang="ar">تقرير…</span></a><a href="#montecarlo"><span lang="en">Monte…</span><span lang="ar">محاكاة…</span></a><a href="#optimizer"><span lang="en">Portfolio…</span><span lang="ar">محسّن…</span></a><a href="#forecast"><span lang="en">Seasonal…</span><span lang="ar">توقع…</span></a><a href="#validation"><span lang="en">Tests</span><span lang="ar">الاختبارات</span></a><a href="#repository"><span lang="en">Code</span><span lang="ar">الكود</span></a></div></nav><section class="ps" id="cleaning"><div class="wrap"><h2><span lang="en">1. General-ledger cleaning and exception report</span><span lang="ar">1. تنظيف دفتر الأستاذ العام وتقرير الاستثناءات</span></h2><p lang="en">A raw ERP export rarely arrives clean. This script standardises dates written in three formats, bracketed negatives and thousands separators, maps Arabic and inconsistent account labels to one chart of accounts, and separates out duplicates, invalid dates, unmapped accounts and missing amounts into an exception report.</p><p lang="ar">نادراً ما يصل تصدير نظام ERP نظيفاً. يوحّد هذا السكربت التواريخ المكتوبة بثلاث صيغ، والسوالب بين قوسين، وفواصل الآلاف، ويربط أسماء الحسابات العربية وغير الموحدة بدليل حسابات واحد، ويفصل المكررات والتواريخ غير الصالحة والحسابات غير المربوطة والمبالغ المفقودة في تقرير استثناءات.</p><div class="two"><div><h3><span lang="en">Input</span><span lang="ar">المدخلات</span></h3><ul class="bul"><li><code>messy_gl_export.csv</code> · <span lang="en">246 journal lines with planted errors</span><span lang="ar">246 قيداً بأخطاء مقصودة</span> · <a href="downloads/python/messy_gl_export.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Output</span><span lang="ar">المخرجات</span></h3><ul class="bul"><li><code>gl_clean.csv</code> · <span lang="en">240 clean lines</span><span lang="ar">240 قيداً نظيفاً</span> · <a href="downloads/python/gl_clean.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li><li><code>gl_exceptions.csv</code> · <span lang="en">6 exceptions with reasons</span><span lang="ar">6 استثناءات مع أسبابها</span> · <a href="downloads/python/gl_exceptions.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Run result</span><span lang="ar">نتيجة التشغيل</span></h3><pre class="code" dir="ltr"><code>raw lines 246 | clean 240 | exceptions 6
+reason
+duplicate line          3
+invalid date            1
+account not in chart    1
+missing amount          1
+                             count         sum
+account_name                                  
+Cost of goods sold              49  4493419.81
+General &amp; administrative        48  3462856.87
+Marketing &amp; trade promotion     45  2908001.00
+Revenue                         48  5745740.03
+Selling &amp; distribution          50  3437873.48</code></pre></div><div><h3><span lang="en">Interpretation</span><span lang="ar">التفسير</span></h3><p lang="en">Every raw line ends up either in the clean file or in the exception report; the script stops if any line is lost. The six exceptions are what an accountant would otherwise find late in the close.</p><p lang="ar">ينتهي كل قيد خام إما في الملف النظيف أو في تقرير الاستثناءات، ويتوقف السكربت إذا فُقد أي قيد. والاستثناءات الستة هي ما كان المحاسب سيكتشفه متأخراً في الإقفال.</p></div></div><details class="pkg"><summary><span lang="en">View the code (clean_gl.py)</span><span lang="ar">عرض الكود (clean_gl.py)</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-cleaning" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-cleaning">&quot;&quot;&quot;Clean a messy general-ledger export and produce a reconciled dataset plus an exception report.
+
+Input : messy_gl_export.csv (mixed date formats, Arabic/English labels, thousands separators,
+        bracketed negatives, duplicates, invalid dates, unmapped accounts, missing amounts)
+Output: gl_clean.csv, gl_exceptions.csv
+&quot;&quot;&quot;
+import pandas as pd
+
+CHART = {&quot;4000&quot;: &quot;Revenue&quot;, &quot;5000&quot;: &quot;Cost of goods sold&quot;, &quot;6100&quot;: &quot;Selling &amp; distribution&quot;,
+         &quot;6200&quot;: &quot;Marketing &amp; trade promotion&quot;, &quot;6300&quot;: &quot;General &amp; administrative&quot;}
+
+def parse_amount(s):
+    s = str(s).strip()
+    if not s or s.lower() == &quot;nan&quot;:
+        return None
+    neg = s.startswith(&quot;(&quot;) and s.endswith(&quot;)&quot;)
+    v = float(s.strip(&quot;()&quot;).replace(&quot;,&quot;, &quot;&quot;))
+    return -v if neg else v
+
+def parse_date(s):
+    for fmt in (&quot;%Y-%m-%d&quot;, &quot;%d/%m/%Y&quot;, &quot;%d-%b-%Y&quot;):
+        try:
+            return pd.to_datetime(s, format=fmt)
+        except ValueError:
+            pass
+    return pd.NaT
+
+raw = pd.read_csv(&quot;messy_gl_export.csv&quot;, dtype=str)
+df = raw.copy()
+df[&quot;posting_date&quot;] = df[&quot;posting_date&quot;].map(parse_date)
+df[&quot;amount&quot;] = df[&quot;amount&quot;].map(parse_amount)
+df[&quot;account&quot;] = df[&quot;account&quot;].str.strip()
+df[&quot;account_name&quot;] = df[&quot;account&quot;].map(CHART)            # standard English name from the chart of accounts
+df[&quot;cost_center&quot;] = df[&quot;cost_center&quot;].str.strip().str.upper()
+df[&quot;currency&quot;] = df[&quot;currency&quot;].str.strip().str.upper()
+
+issues = []
+dup = df.duplicated(subset=[&quot;journal_id&quot;, &quot;posting_date&quot;, &quot;account&quot;, &quot;amount&quot;], keep=&quot;first&quot;)
+for mask, reason in ((dup, &quot;duplicate line&quot;), (df[&quot;posting_date&quot;].isna(), &quot;invalid date&quot;),
+                     (df[&quot;account_name&quot;].isna(), &quot;account not in chart&quot;), (df[&quot;amount&quot;].isna(), &quot;missing amount&quot;)):
+    issues.append(raw[mask].assign(reason=reason))
+exceptions = pd.concat(issues)
+clean = df[~(dup | df[&quot;posting_date&quot;].isna() | df[&quot;account_name&quot;].isna() | df[&quot;amount&quot;].isna())].copy()
+
+# control totals: every raw line is either clean or an exception (a line can carry several reasons)
+assert len(clean) + exceptions.index.nunique() == len(raw), &quot;lines lost in cleaning&quot;
+clean.sort_values([&quot;posting_date&quot;, &quot;journal_id&quot;]).to_csv(&quot;gl_clean.csv&quot;, index=False)
+exceptions.to_csv(&quot;gl_exceptions.csv&quot;, index=False)
+summary = clean.groupby(&quot;account_name&quot;)[&quot;amount&quot;].agg([&quot;count&quot;, &quot;sum&quot;]).round(2)
+print(f&quot;raw lines {len(raw)} | clean {len(clean)} | exceptions {exceptions.index.nunique()}&quot;)
+print(exceptions[&quot;reason&quot;].value_counts().to_string())
+print(summary.to_string())
+</code></pre></div></details></div></section><section class="ps" id="ratios"><div class="wrap"><h2><span lang="en">2. Automated ratio report to Excel</span><span lang="ar">2. تقرير النسب الآلي إلى Excel</span></h2><p lang="en">Reads five years of statements and writes a formatted Excel report with eight ratios, average-balance returns and a native Excel chart, plus a one-line summary per ratio.</p><p lang="ar">يقرأ قوائم خمس سنوات ويكتب تقرير Excel منسقاً بثماني نسب، والعوائد على متوسط الأرصدة، ورسماً بيانياً أصلياً في Excel، مع سطر ملخص لكل نسبة.</p><div class="two"><div><h3><span lang="en">Input</span><span lang="ar">المدخلات</span></h3><ul class="bul"><li><code>statements_fy2021_2025.csv</code> · <span lang="en">Five years of statements (fictional)</span><span lang="ar">قوائم خمس سنوات (افتراضية)</span> · <a href="downloads/python/statements_fy2021_2025.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Output</span><span lang="ar">المخرجات</span></h3><ul class="bul"><li><code>ratio_report.xlsx</code> · <span lang="en">Formatted ratio report</span><span lang="ar">تقرير النسب المنسق</span> · <a href="downloads/python/ratio_report.xlsx" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li><li><code>ratio_summary.md</code> · <span lang="en">Text summary</span><span lang="ar">ملخص نصي</span> · <a href="downloads/python/ratio_summary.md" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Run result</span><span lang="ar">نتيجة التشغيل</span></h3><pre class="code" dir="ltr"><code>Gross margin  EBIT margin  Net margin    ROE  Current ratio  Net debt / EBITDA  DSO (days)  Cash conversion (CFO / NI)
+year                                                                                                                        
+2021         0.380        0.165       0.137  0.249          1.736              1.000        48.0                       1.200
+2022         0.365        0.154       0.126  0.233          1.885              0.977        51.0                       1.160
+2023         0.352        0.136       0.106  0.188          1.966              1.185        55.0                       1.127
+2024         0.361        0.138       0.104  0.177          1.963              1.029        58.0                       1.328
+2025         0.354        0.125       0.095  0.154          1.968              1.006        62.0                       1.226</code></pre></div><div><h3><span lang="en">Interpretation</span><span lang="ar">التفسير</span></h3><p lang="en">The same numbers as case study 1, produced in seconds and reproducible each month; the test checks gross margin and ROE against a hand calculation.</p><p lang="ar">الأرقام نفسها في دراسة الحالة الأولى، تُنتج في ثوانٍ وتُعاد كل شهر؛ ويتحقق الاختبار من هامش الربح الإجمالي والعائد على حقوق الملكية مقابل حساب يدوي.</p></div></div><details class="pkg"><summary><span lang="en">View the code (ratio_report.py)</span><span lang="ar">عرض الكود (ratio_report.py)</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-ratios" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-ratios">&quot;&quot;&quot;Automated financial-ratio report: statements CSV in, formatted Excel report with a chart out.&quot;&quot;&quot;
+import pandas as pd
+from openpyxl import Workbook
+from openpyxl.chart import LineChart, Reference
+from openpyxl.styles import Font, PatternFill
+
+s = pd.read_csv(&quot;statements_fy2021_2025.csv&quot;).set_index(&quot;year&quot;)
+avg = lambda col: (s[col] + s[col].shift(1)).div(2).fillna(s[col])      # first year uses closing balance
+r = pd.DataFrame(index=s.index)
+r[&quot;Gross margin&quot;] = (s.rev - s.cogs) / s.rev
+r[&quot;EBIT margin&quot;] = (s.rev - s.cogs - s.sga - s.da) / s.rev
+r[&quot;Net margin&quot;] = s.ni / s.rev
+r[&quot;ROE&quot;] = s.ni / avg(&quot;eq&quot;)
+r[&quot;Current ratio&quot;] = (s.cash + s.ar + s.inv + s.oca) / (s.ap + s.accr + s[&quot;std&quot;])
+r[&quot;Net debt / EBITDA&quot;] = (s[&quot;std&quot;] + s.ltd - s.cash) / (s.rev - s.cogs - s.sga)
+r[&quot;DSO (days)&quot;] = s.ar / s.rev * 365
+r[&quot;Cash conversion (CFO / NI)&quot;] = s.cfo / s.ni
+
+wb = Workbook(); ws = wb.active; ws.title = &quot;Ratios&quot;
+hdr = Font(bold=True, color=&quot;FFFFFF&quot;); fill = PatternFill(&quot;solid&quot;, fgColor=&quot;0B1F3A&quot;)
+ws.append([&quot;Ratio&quot;] + [str(y) for y in r.index])
+for c in ws[1]: c.font, c.fill = hdr, fill
+for name in r.columns:
+    ws.append([name] + [round(float(v), 4) for v in r[name]])
+for row in ws.iter_rows(min_row=2):
+    pct = &quot;margin&quot; in row[0].value or row[0].value == &quot;ROE&quot;
+    for c in row[1:]: c.number_format = &quot;0.0%&quot; if pct else &quot;0.00&quot;
+ws.column_dimensions[&quot;A&quot;].width = 30
+ch = LineChart(); ch.title = &quot;Margins and ROE&quot;; ch.y_axis.number_format = &quot;0%&quot;
+ch.add_data(Reference(ws, min_col=1, max_col=6, min_row=2, max_row=5), from_rows=True, titles_from_data=True)
+ch.set_categories(Reference(ws, min_col=2, max_col=6, min_row=1)); ws.add_chart(ch, &quot;H2&quot;)
+wb.save(&quot;ratio_report.xlsx&quot;)
+
+lines = [f&quot;# Ratio report FY{r.index.min()}–FY{r.index.max()}&quot;, &quot;&quot;]
+for name in r.columns:
+    a, b = r[name].iloc[0], r[name].iloc[-1]
+    lines.append(f&quot;- {name}: {a:.3f} → {b:.3f} ({&#x27;up&#x27; if b &gt; a else &#x27;down&#x27;})&quot;)
+open(&quot;ratio_summary.md&quot;, &quot;w&quot;).write(&quot;\n&quot;.join(lines))
+print(r.round(3).to_string())
+</code></pre></div></details></div></section><section class="ps" id="montecarlo"><div class="wrap"><h2><span lang="en">3. Monte Carlo simulation of EBIT with hedging</span><span lang="ar">3. محاكاة مونت كارلو للربح التشغيلي مع التحوط</span></h2><p lang="en">Simulates 10,000 outcomes for next year's EBIT from revenue growth, input-cost and overhead uncertainty, with hedge ratios of 0%, 50% and 80% on the exposed share of costs.</p><p lang="ar">يحاكي 10,000 نتيجة للربح التشغيلي للعام القادم من عدم اليقين في نمو الإيرادات وتكاليف المدخلات والمصروفات، بنسب تحوط 0% و50% و80% على الجزء المعرض من التكاليف.</p><div class="two"><div><h3><span lang="en">Input</span><span lang="ar">المدخلات</span></h3><ul class="bul"><li><code>(parameters in the script)</code> · <span lang="en">Growth 5% ± 2.5%, input costs ± 12%, 40% of COGS exposed</span><span lang="ar">نمو 5% ± 2.5%، وتكاليف مدخلات ± 12%، و40% من تكلفة المبيعات معرضة</span></li></ul><h3><span lang="en">Output</span><span lang="ar">المخرجات</span></h3><ul class="bul"><li><code>mc_results.csv</code> · <span lang="en">Percentiles and probabilities by hedge ratio</span><span lang="ar">المئينات والاحتمالات حسب نسبة التحوط</span> · <a href="downloads/python/mc_results.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Run result</span><span lang="ar">نتيجة التشغيل</span></h3><pre class="code" dir="ltr"><code>hedge_ratio    mean     sd      p5     p50     p95  prob_below_fy2025
+         0.0 382.890 93.982 226.644 383.154 538.143              0.353
+         0.5 383.025 52.023 296.507 382.789 468.791              0.246
+         0.8 383.106 31.486 331.024 383.080 435.345              0.127</code></pre></div><div><figure class="fig"><img src="assets/img/py/ebit_distribution.png" alt="3. Monte Carlo simulation of EBIT with hedging" loading="lazy" style="width:100%;height:auto"></figure><h3><span lang="en">Interpretation</span><span lang="ar">التفسير</span></h3><p lang="en">Hedging leaves the expected EBIT unchanged but narrows the range sharply: the chance of falling below FY2025 drops from 35% to 13% at an 80% hedge. The cost of hedging is not modelled.</p><p lang="ar">لا يغير التحوط الربح المتوقع لكنه يضيّق النطاق بشدة: ينخفض احتمال النزول عن 2025 من 35% إلى 13% عند تحوط 80%. ولم تُنمذج تكلفة التحوط.</p></div></div><details class="pkg"><summary><span lang="en">View the code (monte_carlo_ebit.py)</span><span lang="ar">عرض الكود (monte_carlo_ebit.py)</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-montecarlo" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-montecarlo">&quot;&quot;&quot;Monte Carlo simulation of next-year EBIT with an input-cost hedge (10,000 runs, seeded).&quot;&quot;&quot;
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use(&quot;Agg&quot;); import matplotlib.pyplot as plt
+
+REV_LAST, DA = 2782.58, 125.14       # FY2025 revenue and FY2026E depreciation, SAR m (case-study figures)
+N, SEED = 10_000, 2026
+
+def simulate(hedge):
+    rng = np.random.default_rng(SEED)
+    growth = rng.normal(0.050, 0.025, N)                 # revenue growth
+    commodity = rng.normal(0.0, 0.12, N)                 # change in packaging, sugar and energy prices
+    cogs_rate = 0.642 + rng.normal(0, 0.006, N)          # other cost-rate noise
+    opex_rate = 0.184 + rng.normal(0, 0.005, N)
+    rev = REV_LAST * (1 + growth)
+    cogs = rev * cogs_rate * (1 + 0.40 * commodity * (1 - hedge))   # 40% of COGS is exposed; hedge fixes that share
+    return rev - cogs - rev * opex_rate - DA
+
+rows, fig, ax = [], plt.figure(figsize=(8, 4.2)), plt.gca()
+for h, col in ((0.0, &quot;#7A8699&quot;), (0.5, &quot;#B08D57&quot;), (0.8, &quot;#0B1F3A&quot;)):
+    e = simulate(h)
+    rows.append(dict(hedge_ratio=h, mean=e.mean(), sd=e.std(), p5=np.percentile(e, 5), p50=np.median(e), p95=np.percentile(e, 95), prob_below_fy2025=(e &lt; 346.85).mean()))
+    ax.hist(e, bins=60, alpha=.55, color=col, label=f&quot;hedge {h:.0%}&quot;)
+ax.axvline(346.85, color=&quot;#A63D40&quot;, lw=1.5, ls=&quot;--&quot;, label=&quot;FY2025 EBIT&quot;)
+ax.set_xlabel(&quot;FY2026 EBIT, SAR m&quot;); ax.set_ylabel(&quot;runs&quot;); ax.legend(frameon=False); fig.tight_layout()
+fig.savefig(&quot;ebit_distribution.png&quot;, dpi=150)
+out = pd.DataFrame(rows).round(3); out.to_csv(&quot;mc_results.csv&quot;, index=False); print(out.to_string(index=False))
+</code></pre></div></details></div></section><section class="ps" id="optimizer"><div class="wrap"><h2><span lang="en">4. Portfolio optimiser and efficient frontier</span><span lang="ar">4. محسّن المحفظة والحد الكفء</span></h2><p lang="en">Finds the minimum-variance and maximum-Sharpe portfolios under long-only weight limits using SciPy's SLSQP solver, then traces the efficient frontier.</p><p lang="ar">يحدد محفظة أدنى تباين ومحفظة أعلى نسبة شارب ضمن حدود أوزان دون بيع على المكشوف باستخدام SLSQP من SciPy، ثم يرسم الحد الكفء.</p><div class="two"><div><h3><span lang="en">Input</span><span lang="ar">المدخلات</span></h3><ul class="bul"><li><code>capital_market_assumptions.csv</code> · <span lang="en">Returns, volatilities, correlations, weight limits</span><span lang="ar">العوائد والتذبذب والارتباطات وحدود الأوزان</span> · <a href="downloads/python/capital_market_assumptions.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Output</span><span lang="ar">المخرجات</span></h3><ul class="bul"><li><code>optimal_weights.csv</code> · <span lang="en">Weights of both portfolios</span><span lang="ar">أوزان المحفظتين</span> · <a href="downloads/python/optimal_weights.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li><li><code>frontier.csv</code> · <span lang="en">20 frontier points</span><span lang="ar">20 نقطة على الحد الكفء</span> · <a href="downloads/python/frontier.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Run result</span><span lang="ar">نتيجة التشغيل</span></h3><pre class="code" dir="ltr"><code>min variance return 5.27% vol 3.59% Sharpe 0.353
+max Sharpe   return 5.74% vol 4.62% Sharpe 0.377
+               asset  min_variance  max_sharpe
+      Saudi equities        0.0031      0.0959
+     Global equities        0.0607      0.0861
+Sukuk &amp; fixed income        0.6000      0.6000
+         Real estate        0.1362      0.1056
+                Cash        0.2000      0.1124</code></pre></div><div><figure class="fig"><img src="assets/img/py/frontier.png" alt="4. Portfolio optimiser and efficient frontier" loading="lazy" style="width:100%;height:auto"></figure><h3><span lang="en">Interpretation</span><span lang="ar">التفسير</span></h3><p lang="en">With these assumptions the sukuk weight sits at its 60% cap in both portfolios, which tells you the limit, not the optimiser, is driving the answer. Results are only as good as the assumptions.</p><p lang="ar">وفق هذه الافتراضات يبلغ وزن الصكوك سقفه 60% في المحفظتين، ما يعني أن الحد هو الذي يقود النتيجة لا المحسّن. والنتائج لا تتجاوز جودة الافتراضات.</p></div></div><details class="pkg"><summary><span lang="en">View the code (portfolio_optimizer.py)</span><span lang="ar">عرض الكود (portfolio_optimizer.py)</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-optimizer" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-optimizer">&quot;&quot;&quot;Mean-variance optimisation with long-only caps: minimum variance, maximum Sharpe and the efficient frontier.&quot;&quot;&quot;
+import numpy as np, pandas as pd
+from scipy.optimize import minimize
+import matplotlib; matplotlib.use(&quot;Agg&quot;); import matplotlib.pyplot as plt
+
+cma = pd.read_csv(&quot;capital_market_assumptions.csv&quot;)
+assets = cma[&quot;asset&quot;].tolist(); mu = cma[&quot;expected_return&quot;].to_numpy(); sd = cma[&quot;volatility&quot;].to_numpy()
+corr = cma[assets].to_numpy(); cov = np.outer(sd, sd) * corr; rf = 0.04
+bounds = list(zip(cma[&quot;min_weight&quot;], cma[&quot;max_weight&quot;]))
+full = [{&quot;type&quot;: &quot;eq&quot;, &quot;fun&quot;: lambda w: w.sum() - 1}]
+stats = lambda w: (w @ mu, np.sqrt(w @ cov @ w))
+
+def solve(obj, cons=()):
+    res = minimize(obj, np.full(len(mu), 1 / len(mu)), method=&quot;SLSQP&quot;, bounds=bounds, constraints=full + list(cons), options={&quot;ftol&quot;: 1e-12, &quot;maxiter&quot;: 500})
+    assert res.success, res.message
+    return res.x
+
+w_min = solve(lambda w: w @ cov @ w)
+w_sharpe = solve(lambda w: -(w @ mu - rf) / np.sqrt(w @ cov @ w))
+w_maxret = solve(lambda w: -(w @ mu))
+frontier = []
+for target in np.linspace(stats(w_min)[0], stats(w_maxret)[0], 20):
+    w = solve(lambda w: w @ cov @ w, [{&quot;type&quot;: &quot;eq&quot;, &quot;fun&quot;: lambda w, t=target: w @ mu - t}])
+    frontier.append(dict(ret=stats(w)[0], vol=stats(w)[1]))
+fr = pd.DataFrame(frontier); fr.to_csv(&quot;frontier.csv&quot;, index=False)
+wt = pd.DataFrame({&quot;asset&quot;: assets, &quot;min_variance&quot;: w_min, &quot;max_sharpe&quot;: w_sharpe}).round(4); wt.to_csv(&quot;optimal_weights.csv&quot;, index=False)
+for name, w in ((&quot;min variance&quot;, w_min), (&quot;max Sharpe&quot;, w_sharpe)):
+    r, v = stats(w); print(f&quot;{name:12s} return {r:.2%} vol {v:.2%} Sharpe {(r - rf) / v:.3f}&quot;)
+print(wt.to_string(index=False))
+plt.figure(figsize=(7, 4.2)); plt.plot(fr.vol * 100, fr.ret * 100, color=&quot;#0B1F3A&quot;, lw=2, label=&quot;Efficient frontier&quot;)
+plt.scatter(sd * 100, mu * 100, color=&quot;#7A8699&quot;, zorder=3)
+for a, x, y in zip(assets, sd, mu): plt.annotate(a, (x * 100, y * 100), textcoords=&quot;offset points&quot;, xytext=(5, 4), fontsize=8)
+r, v = stats(w_sharpe); plt.scatter([v * 100], [r * 100], color=&quot;#B08D57&quot;, s=80, zorder=4, label=&quot;Max Sharpe&quot;)
+plt.xlabel(&quot;Volatility (%)&quot;); plt.ylabel(&quot;Expected return (%)&quot;); plt.legend(frameon=False); plt.tight_layout(); plt.savefig(&quot;frontier.png&quot;, dpi=150)
+</code></pre></div></details></div></section><section class="ps" id="forecast"><div class="wrap"><h2><span lang="en">5. Seasonal revenue forecast with back-test</span><span lang="ar">5. توقع موسمي للإيرادات مع اختبار رجعي</span></h2><p lang="en">Builds a trend × seasonal-index forecast. Before forecasting 2026 it is back-tested: FY2025 is forecast from FY2024 alone and compared with what actually happened.</p><p lang="ar">يبني توقعاً بالاتجاه × المؤشر الموسمي، ويُختبر رجعياً قبل توقع 2026: يُتوقع عام 2025 من بيانات 2024 وحدها ويُقارن بما حدث فعلاً.</p><div class="two"><div><h3><span lang="en">Input</span><span lang="ar">المدخلات</span></h3><ul class="bul"><li><code>monthly_revenue_2024_2025.csv</code> · <span lang="en">24 months of revenue (SAR thousands)</span><span lang="ar">إيرادات 24 شهراً (ألف ريال)</span> · <a href="downloads/python/monthly_revenue_2024_2025.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Output</span><span lang="ar">المخرجات</span></h3><ul class="bul"><li><code>forecast_2026.csv</code> · <span lang="en">Monthly FY2026 forecast</span><span lang="ar">توقع 2026 الشهري</span> · <a href="downloads/python/forecast_2026.csv" data-dl><span lang="en">download</span><span lang="ar">تنزيل</span></a></li></ul><h3><span lang="en">Run result</span><span lang="ar">نتيجة التشغيل</span></h3><pre class="code" dir="ltr"><code>back-test FY2025: MAPE 2.59%, full-year bias +0.77%; FY2026 growth used 4.20%; FY2026 total 2,899.4 SAR m</code></pre></div><div><figure class="fig"><img src="assets/img/py/forecast.png" alt="5. Seasonal revenue forecast with back-test" loading="lazy" style="width:100%;height:auto"></figure><h3><span lang="en">Interpretation</span><span lang="ar">التفسير</span></h3><p lang="en">The back-test error (MAPE 2.6%, bias <bdi dir="ltr">+0.8%</bdi>) is small because Ramadan shifts only about ten days a year; a longer history and a holiday calendar would be needed before relying on it in practice.</p><p lang="ar">خطأ الاختبار الرجعي صغير (MAPE 2.6% وانحياز <bdi dir="ltr">+0.8%</bdi>) لأن رمضان ينتقل نحو عشرة أيام سنوياً فقط؛ ويلزم تاريخ أطول وتقويم للمناسبات قبل الاعتماد عليه عملياً.</p></div></div><details class="pkg"><summary><span lang="en">View the code (revenue_forecast.py)</span><span lang="ar">عرض الكود (revenue_forecast.py)</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-forecast" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-forecast">&quot;&quot;&quot;Seasonal revenue forecast: trend x seasonal index, back-tested on FY2025 using FY2024 only.&quot;&quot;&quot;
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use(&quot;Agg&quot;); import matplotlib.pyplot as plt
+
+df = pd.read_csv(&quot;monthly_revenue_2024_2025.csv&quot;); y = df[&quot;revenue_sar_k&quot;].to_numpy()
+
+def fit_forecast(history, horizon, growth=None):
+    years = len(history) // 12
+    seas = np.mean([history[i * 12:(i + 1) * 12] / history[i * 12:(i + 1) * 12].mean() for i in range(years)], axis=0)
+    if growth is None:
+        growth = history[-12:].sum() / history[-24:-12].sum() - 1 if years &gt;= 2 else 0.05
+    base = history[-12:].mean() * (1 + growth)
+    return np.tile(seas, horizon // 12) * base, growth
+
+# back-test: forecast FY2025 from FY2024 alone (growth assumption 5%), compare with actual
+bt, _ = fit_forecast(y[:12], 12, growth=0.05)
+mape = np.mean(np.abs(bt - y[12:]) / y[12:]); bias = bt.sum() / y[12:].sum() - 1
+fc, g = fit_forecast(y, 12)
+out = pd.DataFrame({&quot;month&quot;: [f&quot;2026-{m:02d}&quot; for m in range(1, 13)], &quot;forecast_sar_k&quot;: fc.round(1)}); out.to_csv(&quot;forecast_2026.csv&quot;, index=False)
+print(f&quot;back-test FY2025: MAPE {mape:.2%}, full-year bias {bias:+.2%}; FY2026 growth used {g:.2%}; FY2026 total {fc.sum() / 1000:,.1f} SAR m&quot;)
+plt.figure(figsize=(8, 3.8)); plt.plot(range(24), y / 1000, color=&quot;#0B1F3A&quot;, label=&quot;Actual FY2024–25&quot;)
+plt.plot(range(12, 24), bt / 1000, color=&quot;#7A8699&quot;, ls=&quot;:&quot;, label=&quot;Back-test FY2025&quot;)
+plt.plot(range(24, 36), fc / 1000, color=&quot;#B08D57&quot;, lw=2, label=&quot;Forecast FY2026&quot;)
+plt.xticks(range(0, 36, 3), [f&quot;{&#x27;2024&#x27; if i &lt; 12 else &#x27;2025&#x27; if i &lt; 24 else &#x27;2026&#x27;}-{i % 12 + 1:02d}&quot; for i in range(0, 36, 3)], rotation=45, fontsize=8)
+plt.ylabel(&quot;SAR m&quot;); plt.legend(frameon=False); plt.tight_layout(); plt.savefig(&quot;forecast.png&quot;, dpi=150)
+</code></pre></div></details></div></section><section class="ps" id="validation"><div class="wrap"><h2><span lang="en">6. Validation suite</span><span lang="ar">6. حزمة التحقق</span></h2><p lang="en">Two test layers. First, test_projects.py runs each script above and checks its results (5 of 5 tests pass). Second, the formulas behind the site's calculators and modeling lab are checked against independent Python references (NumPy and SciPy) on 1,800 random cases: 37 of 37 tests pass.</p><p lang="ar">طبقتان من الاختبارات: الأولى test_projects.py يشغّل كل سكربت أعلاه ويتحقق من نتائجه (نجاح 5 من 5). والثانية تتحقق من معادلات حاسبات الموقع ومختبر النمذجة مقابل مراجع Python مستقلة (NumPy وSciPy) على 1,800 حالة عشوائية: نجاح 37 من 37 اختباراً.</p><details class="pkg"><summary><span lang="en">View test_projects.py</span><span lang="ar">عرض test_projects.py</span></summary><div><div class="code-h"><span>Python</span><button class="btn btn-line" type="button" data-copy="py-tests" style="min-height:34px;padding:6px 12px"><span lang="en">Copy</span><span lang="ar">نسخ</span></button></div><pre class="code" dir="ltr"><code id="py-tests">&quot;&quot;&quot;Tests for the five automation scripts. Run: python test_projects.py (exit code 0 = all passed).&quot;&quot;&quot;
+import subprocess, sys
+import pandas as pd, numpy as np
+
+def run(script):
+    r = subprocess.run([sys.executable, script], capture_output=True, text=True)
+    assert r.returncode == 0, f&quot;{script} failed:\n{r.stderr}&quot;
+    return r.stdout
+
+TESTS = []
+def test(f): TESTS.append(f); return f
+
+@test
+def gl_cleaning_reconciles():
+    run(&quot;clean_gl.py&quot;)
+    raw, clean, exc = pd.read_csv(&quot;messy_gl_export.csv&quot;, dtype=str), pd.read_csv(&quot;gl_clean.csv&quot;), pd.read_csv(&quot;gl_exceptions.csv&quot;)
+    assert len(clean) == 240 and len(raw) == 246
+    assert set(exc[&quot;reason&quot;]) == {&quot;duplicate line&quot;, &quot;invalid date&quot;, &quot;account not in chart&quot;, &quot;missing amount&quot;}
+    assert clean[&quot;currency&quot;].eq(&quot;SAR&quot;).all() and clean[&quot;amount&quot;].notna().all()
+    assert not clean.duplicated(subset=[&quot;journal_id&quot;, &quot;posting_date&quot;, &quot;account&quot;, &quot;amount&quot;]).any()
+
+@test
+def ratio_report_matches_hand_calculation():
+    run(&quot;ratio_report.py&quot;)
+    s = pd.read_csv(&quot;statements_fy2021_2025.csv&quot;).set_index(&quot;year&quot;)
+    xl = pd.read_excel(&quot;ratio_report.xlsx&quot;, index_col=0)
+    gm = (s.rev - s.cogs) / s.rev
+    assert np.allclose(xl.loc[&quot;Gross margin&quot;].astype(float).values, gm.values, atol=1e-4)
+    roe25 = s[&quot;ni&quot;][2025] / ((s[&quot;eq&quot;][2025] + s[&quot;eq&quot;][2024]) / 2)
+    assert abs(float(xl.loc[&quot;ROE&quot;, &quot;2025&quot;]) - roe25) &lt; 1e-4
+
+@test
+def monte_carlo_hedge_reduces_risk():
+    run(&quot;monte_carlo_ebit.py&quot;)
+    mc = pd.read_csv(&quot;mc_results.csv&quot;).set_index(&quot;hedge_ratio&quot;)
+    assert mc[&quot;sd&quot;].is_monotonic_decreasing and mc[&quot;prob_below_fy2025&quot;].is_monotonic_decreasing
+    assert (mc[&quot;mean&quot;].max() - mc[&quot;mean&quot;].min()) &lt; 1.0          # hedging changes risk, not the expected EBIT
+    assert abs(mc.loc[0.0, &quot;p50&quot;] - 383.2) &lt; 0.5                # matches the research note
+
+@test
+def optimizer_respects_constraints():
+    run(&quot;portfolio_optimizer.py&quot;)
+    w, cma = pd.read_csv(&quot;optimal_weights.csv&quot;), pd.read_csv(&quot;capital_market_assumptions.csv&quot;)
+    for col in (&quot;min_variance&quot;, &quot;max_sharpe&quot;):
+        assert abs(w[col].sum() - 1) &lt; 1e-3
+        assert (w[col] &gt;= cma[&quot;min_weight&quot;] - 1e-6).all() and (w[col] &lt;= cma[&quot;max_weight&quot;] + 1e-6).all()
+    fr = pd.read_csv(&quot;frontier.csv&quot;)
+    assert fr[&quot;ret&quot;].is_monotonic_increasing and fr[&quot;vol&quot;].diff().dropna().ge(-1e-6).all()
+
+@test
+def forecast_backtest_is_accurate():
+    out = run(&quot;revenue_forecast.py&quot;)
+    mape = float(out.split(&quot;MAPE &quot;)[1].split(&quot;%&quot;)[0]) / 100
+    assert mape &lt; 0.05, mape
+    fc = pd.read_csv(&quot;forecast_2026.csv&quot;)
+    assert len(fc) == 12 and (fc[&quot;forecast_sar_k&quot;] &gt; 0).all()
+
+if __name__ == &quot;__main__&quot;:
+    failed = 0
+    for t in TESTS:
+        try: t(); print(f&quot;PASS  {t.__name__}&quot;)
+        except AssertionError as e: failed += 1; print(f&quot;FAIL  {t.__name__}: {e}&quot;)
+    print(f&quot;{len(TESTS) - failed}/{len(TESTS)} passed&quot;); sys.exit(1 if failed else 0)
+</code></pre></div></details></div></section><section class="ps" id="repository"><div class="wrap"><h2><span lang="en">Get the code</span><span lang="ar">الحصول على الكود</span></h2><p lang="en">The scripts, input data, outputs and tests are packaged as a ready-to-publish repository with a README and requirements file. Requires Python 3.10+ with pandas, NumPy, SciPy, Matplotlib and openpyxl.</p><p lang="ar">السكربتات والبيانات والمخرجات والاختبارات مجمعة كمستودع جاهز للنشر مع ملف README وملف المتطلبات. يتطلب Python 3.10 أو أحدث مع pandas وNumPy وSciPy وMatplotlib وopenpyxl.</p><p><a class="btn btn-gold" href="downloads/python/Python-Financial-Automation.zip" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span lang="en">Download the repository (ZIP)</span><span lang="ar">تنزيل المستودع (ZIP)</span></a></p><p class="dl-msg" aria-live="polite"></p><div class="disc"><span lang="en">All datasets are fictional and generated for demonstration. Code was run and tested before publication.</span><span lang="ar">جميع البيانات افتراضية ومُنشأة للعرض، وجرى تشغيل الكود واختباره قبل النشر.</span></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><b class="fname"><span lang="en">Wojood Alharbi</span><span lang="ar">وجود الحرـبي</span></b><br><span lang="en">Financial Analysis · Strategic Finance · Investment Research · Business Intelligence</span><span lang="ar">التحليل المالي · التمويل الاستراتيجي · البحث الاستثماري · ذكاء الأعمال</span><br><span lang="en">Madinah, Saudi Arabia</span><span lang="ar">المدينة المنورة، المملكة العربية السعودية</span></div><nav aria-label="Site map"><a href="about.html"><span lang="en">About</span><span lang="ar">نبذة</span></a><a href="projects.html"><span lang="en">Projects</span><span lang="ar">مشاريعي</span></a><a href="lab.html"><span lang="en">Modeling Lab</span><span lang="ar">مختبر النمذجة</span></a><a href="tools.html"><span lang="en">Tools</span><span lang="ar">الأدوات</span></a><a href="dashboards.html"><span lang="en">Dashboards</span><span lang="ar">اللوحات</span></a><a href="insights.html"><span lang="en">Insights</span><span lang="ar">المقالات</span></a><a href="research.html"><span lang="en">Research library</span><span lang="ar">مكتبة الأبحاث</span></a><a href="strategic-finance.html"><span lang="en">Strategic finance &amp; FP&amp;A</span><span lang="ar">التمويل الاستراتيجي والتخطيط المالي</span></a><a href="projects/risk-governance-controls.html"><span lang="en">GRC, risk &amp; controls</span><span lang="ar">الحوكمة والمخاطر والرقابة</span></a><a href="projects/public-sector-ipsas.html"><span lang="en">Public sector &amp; IPSAS</span><span lang="ar">القطاع العام وIPSAS</span></a><a href="investment-research.html"><span lang="en">Investment research</span><span lang="ar">البحث الاستثماري</span></a><a href="python.html"><span lang="en">Python &amp; automation</span><span lang="ar">Python والأتمتة</span></a><a href="glossary.html"><span lang="en">Financial glossary</span><span lang="ar">مسرد المصطلحات المالية</span></a><a href="contact.html"><span lang="en">Contact</span><span lang="ar">تواصل</span></a><a href="https://www.linkedin.com/in/wojood-96" rel="noopener">LinkedIn</a></nav><div class="small">© <span data-year>2026</span> <span lang="en">Wojood Alharbi</span><span lang="ar">وجود الحربي</span>. <span lang="en">Case studies use fictional companies and illustrative data. Tools are for education and are not investment advice.</span><span lang="ar">دراسات الحالة مبنية على شركات افتراضية وبيانات توضيحية. الأدوات للتعليم وليست نصيحة استثمارية.</span></div></div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/chart.umd.min.js"></script>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

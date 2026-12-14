@@ -1,0 +1,6 @@
+asset,expected_return,volatility,min_weight,max_weight,Saudi equities,Global equities,Sukuk & fixed income,Real estate,Cash
+Saudi equities,0.09,0.18,0,0.4,1.0,0.55,0.15,0.45,0.0
+Global equities,0.08,0.16,0,0.4,0.55,1.0,0.1,0.4,0.0
+Sukuk & fixed income,0.05,0.04,0,0.6,0.15,0.1,1.0,0.2,0.05
+Real estate,0.07,0.12,0,0.25,0.45,0.4,0.2,1.0,0.0
+Cash,0.04,0.005,0,0.2,0.0,0.0,0.05,0.0,1.0

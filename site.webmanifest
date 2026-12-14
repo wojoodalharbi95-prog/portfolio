@@ -1,0 +1,15 @@
+{
+ "name": "Wojood Alharbi \u2014 Financial Analysis & Business Intelligence",
+ "short_name": "Wojood Alharbi",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0B1F3A",
+ "icons": [
+  {
+   "src": "/assets/img/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

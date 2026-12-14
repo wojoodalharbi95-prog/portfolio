@@ -1,0 +1,7 @@
+journal_id,posting_date,account,account_name,cost_center,amount,currency,reason
+JE-0013,22/04/2025,5000,COST OF GOODS SOLD, CC-320,(62167.34),SAR,duplicate line
+JE-0058,24/02/2025,6300,العمومية والإدارية,CC-120,185513.14,SAR,duplicate line
+JE-0141,20-Jun-2025,6200, Marketing & trade promotion ,cc-310,63596.10,sar,duplicate line
+JE-0999,31/02/2025,6300,General & administrative,CC-310,1200.00,SAR,invalid date
+JE-1000,2025-06-15,7777,Unknown account,CC-110,500.00,SAR,account not in chart
+JE-1001,2025-07-01,6100,Selling & distribution,CC-110,,SAR,missing amount

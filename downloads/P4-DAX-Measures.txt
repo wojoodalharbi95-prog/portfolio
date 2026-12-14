@@ -1,0 +1,58 @@
+// Tamira Foods Co. (fictional) — Power BI measures
+// Wojood Alharbi · Independent Analytical Case Study – Illustrative Data
+
+// ---------- Base measures (FactFinance amounts are positive; sign comes from the measure)
+Amount = SUM ( FactFinance[AmountSARk] )
+Actual Amount = CALCULATE ( [Amount], FactFinance[Scenario] = "Actual" )
+Budget Amount = CALCULATE ( [Amount], FactFinance[Scenario] = "Budget" )
+
+// ---------- Profit and loss: actual
+Revenue = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "Revenue" )
+COGS = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "COGS" )
+Gross Profit = [Revenue] - [COGS]
+Gross Margin % = DIVIDE ( [Gross Profit], [Revenue] )
+Opex = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "Operating expenses" )
+D&A = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "D&A" )
+Operating Profit = [Gross Profit] - [Opex] - [D&A]
+Finance Cost = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "Finance cost" )
+Zakat & Tax = CALCULATE ( [Actual Amount], DimAccount[PLGroup] = "Zakat & tax" )
+Net Profit = [Operating Profit] - [Finance Cost] - [Zakat & Tax]
+
+// ---------- Profit and loss: budget
+Revenue Budget = CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "Revenue" )
+COGS Budget = CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "COGS" )
+Gross Profit Budget = [Revenue Budget] - [COGS Budget]
+Opex Budget = CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "Operating expenses" )
+Operating Profit Budget = [Gross Profit Budget] - [Opex Budget] - CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "D&A" )
+Net Profit Budget = [Operating Profit Budget]
+    - CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "Finance cost" )
+    - CALCULATE ( [Budget Amount], DimAccount[PLGroup] = "Zakat & tax" )
+
+// ---------- Variance and utilisation
+Revenue Var = [Revenue] - [Revenue Budget]
+Revenue Var % = DIVIDE ( [Revenue Var], [Revenue Budget] )
+Operating Profit Var = [Operating Profit] - [Operating Profit Budget]
+Budget Utilisation % = DIVIDE ( [Opex], [Opex Budget] )
+
+// ---------- EBIT bridge (budget -> actual)
+Budget GM Rate = DIVIDE ( [Gross Profit Budget], [Revenue Budget] )
+Bridge Revenue Effect = [Revenue Var] * [Budget GM Rate]
+Bridge Margin Rate Effect = [Gross Profit] - [Revenue] * [Budget GM Rate]
+Bridge Opex Effect = - ( [Opex] - [Opex Budget] )
+
+// ---------- Time intelligence (DimDate is a daily calendar marked as date table)
+Revenue PY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+Revenue YTD = TOTALYTD ( [Revenue], DimDate[Date] )
+Operating Profit YTD = TOTALYTD ( [Operating Profit], DimDate[Date] )
+
+// ---------- Cash flow
+Operating Cash Flow = CALCULATE ( SUM ( FactCashFlow[AmountSARk] ), FactCashFlow[CashFlowCategory] = "Operating" )
+Investing Cash Flow = CALCULATE ( SUM ( FactCashFlow[AmountSARk] ), FactCashFlow[CashFlowCategory] = "Investing" )
+Free Cash Flow = [Operating Cash Flow] + [Investing Cash Flow]
+Cash Conversion = DIVIDE ( [Operating Cash Flow], [Net Profit] )
+
+// ---------- Allocation honesty: show EBIT and net profit only at total level
+Is Total Level = NOT ISFILTERED ( DimProduct[ProductLine] ) && NOT ISFILTERED ( DimRegion[Region] )
+Operating Profit (Display) = IF ( [Is Total Level], [Operating Profit] )
+Net Profit (Display) = IF ( [Is Total Level], [Net Profit] )
