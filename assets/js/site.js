@@ -19,6 +19,8 @@
     var d = theme() === 'dark', ar = WA.lang === 'ar';
     var lab = d ? (ar ? 'الوضع الفاتح' : 'Light mode') : (ar ? 'الوضع الداكن' : 'Dark mode');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', lab); b.title = lab; b.setAttribute('aria-pressed', d ? 'true' : 'false'); });
+    var mode = 'system'; try { var sv = localStorage.getItem('wa-theme'); if (sv === 'dark' || sv === 'light') mode = sv; } catch (e) {}
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === mode ? 'true' : 'false'); });
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#0B131D' : '#14243A';
   }
   function setTheme(t, save) {
@@ -137,6 +139,16 @@
     });
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark', true); });
+    });
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = b.getAttribute('data-theme-set');
+        if (m === 'system') {
+          try { localStorage.removeItem('wa-theme'); } catch (e) {}
+          var sys = false; try { sys = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+          setTheme(sys ? 'dark' : 'light', false);
+        } else setTheme(m, true);
+      });
     });
     try {
       var mq = matchMedia('(prefers-color-scheme: dark)');
