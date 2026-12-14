@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
-  var C = { navy: '#0B1F3A', navy3: '#1C3A66', gold: '#B08D57', gold2: '#D6BE97', slate: '#7A8699', sky: '#5B7DB1', sand: '#E3D3B8', grey: '#C5CCD6', pos: '#1D7A55', neg: '#A63D40', amber: '#B7791F', mist: '#F4F6F9', line: '#E2E6ED' };
+  var C = { navy: '#14243A', navy3: '#294766', gold: '#B99A5B', gold2: '#D5C39E', slate: '#718096', sky: '#5B7DB1', sand: '#E3D3B8', grey: '#C5CCD6', pos: '#147D64', neg: '#A63D40', amber: '#B7791F', mist: '#F4F6F9', line: '#E2E6ED' };
   var FONT = "Tajawal, 'Segoe UI', Arial, sans-serif", FONTH = "Almarai, Tajawal, Arial, sans-serif";
   window.WA = { C: C, charts: [], onLang: [] };
 
@@ -79,7 +79,7 @@
         interaction: { mode: 'index', intersect: false },
         plugins: {
           legend: { display: spec.type !== 'waterfall' && datasets.length > 1, position: 'bottom', rtl: ar, labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, color: '#16202E', font: { family: FONT, size: 13 } } },
-          tooltip: { rtl: ar, backgroundColor: '#0B1F3A', titleFont: { family: FONTH }, bodyFont: { family: FONT }, callbacks: {
+          tooltip: { rtl: ar, backgroundColor: '#14243A', titleFont: { family: FONTH }, bodyFont: { family: FONT }, callbacks: {
             label: function (ctx) {
               var ds = ctx.dataset, raw = ctx.raw, f = ds.yAxisID === 'y1' ? y1f : yf;
               if (Array.isArray(raw)) { var d = raw[1] - raw[0]; return ' ' + WA.fmt(spec.type === 'waterfall' && spec.steps[ctx.dataIndex].kind === 'total' ? raw[1] : d, f); }

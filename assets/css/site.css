@@ -1,6 +1,6 @@
 /* Wojood Alharbi — Financial Analysis & Business Intelligence */
-:root{--navy:#0B1F3A;--navy2:#132B4F;--navy3:#1C3A66;--char:#23272F;--ink:#16202E;--muted:#5A6578;--line:#E2E6ED;--mist:#F4F6F9;--paper:#fff;
---gold:#B08D57;--gold2:#D6BE97;--goldbg:#F7F1E7;--pos:#1D7A55;--neg:#A63D40;--amber:#B7791F;--shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06);color-scheme:light}
+:root{--navy:#14243A;--navy2:#1B3452;--navy3:#294766;--char:#273444;--ink:#273444;--muted:#718096;--line:#E2E8F0;--mist:#F6F8FA;--paper:#fff;
+--gold:#B99A5B;--gold2:#D5C39E;--goldbg:#F7F4EC;--pos:#147D64;--neg:#A63D40;--amber:#B7791F;--emerald:#147D64;--shadow:0 2px 6px rgba(20,36,58,.04),0 12px 32px rgba(20,36,58,.07);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -45,7 +45,7 @@ html[lang=ar] h2,html[lang=ar] h3{line-height:1.4}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn svg{width:18px;height:18px;flex:none}
-.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--gold2)}
+.btn-gold{background:var(--emerald);color:#fff}.btn-gold:hover{background:#106650}
 .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .btn-line{border-color:var(--navy);color:var(--navy);background:#fff}.btn-line:hover{background:var(--navy);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -295,7 +295,7 @@ html[lang=ar] body{font-family:Tajawal,Inter,"Segoe UI",system-ui,sans-serif}
 .nav details[open] summary{background:var(--mist)}
 .nav .dd{position:absolute;top:44px;inset-inline-end:0;min-width:240px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:6px;display:grid;z-index:60}
 .nav .dd a{display:block;padding:10px 12px}
-@media (max-width:1180px){.nav{position:absolute;top:72px;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 18px 18px;display:none;max-height:calc(100vh - 72px);overflow:auto}
+@media (max-width:1240px){.nav{position:absolute;top:72px;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 18px 18px;display:none;max-height:calc(100vh - 72px);overflow:auto}
 .nav.open{display:flex}.nav a,.nav summary{padding:13px 8px;border-bottom:1px solid var(--mist)}.menu{display:block}.nav .dd{position:static;box-shadow:none;border:0;padding:0 0 0 12px}}
 .hero-viz{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
 .hero .tagline{font:700 13.5px/1.6 Almarai,sans-serif;color:var(--gold2);margin-bottom:18px}
@@ -440,3 +440,23 @@ html[lang=ar] .tech{text-align:right;direction:rtl;padding-inline-start:20px}
 .pcard.feat .pimg{display:flex;align-items:center}.pcard.feat .pimg img{height:auto}
 .pbody .badge{align-self:flex-start}
 .pbody .res{color:#243247}.pbody .res b{color:var(--navy)}
+
+
+/* 2026 visual refinement: restrained financial-institution styling */
+:root{--radius-sm:8px;--radius-md:12px;--radius-lg:18px}
+.panel,.card,.tool-card,.project-card,.dash-card,.insight-card{border-radius:var(--radius-md)}
+.btn,.lang,.menu{border-radius:8px}
+.nav a{border-radius:8px;transition:background .18s ease,color .18s ease}
+.nav a:hover{background:#EEF3F6;color:var(--emerald)}
+.top{box-shadow:0 2px 12px rgba(20,36,58,.035)}
+.btn-gold{box-shadow:0 4px 12px rgba(20,125,100,.16)}
+.btn-gold:focus-visible,.btn-line:focus-visible,.btn-ghost:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+::selection{background:#DCEFE9;color:var(--navy)}
+@media (max-width:640px){.wrap{padding-inline:18px}.sec{padding-block:52px}.btns .btn{width:100%}}
+
+/* Header fit for the longer menu labels: one line on desktop, menu button below 1240px */
+.top .wrap{max-width:1320px}
+@media (min-width:1241px){.nav a,.nav summary{white-space:nowrap}.brand>span>small{white-space:nowrap}}
+@media (min-width:1241px) and (max-width:1365px){.nav a,.nav summary{padding-inline:9px}.top .wrap{gap:12px}}
+/* Readability: secondary text darkened slightly so it meets WCAG AA contrast (4.5:1) on white and light panels */
+:root{--muted:#5F6B7F}
