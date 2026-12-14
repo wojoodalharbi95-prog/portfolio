@@ -4,6 +4,31 @@
   var C = { navy: '#14243A', navy3: '#294766', gold: '#B99A5B', gold2: '#D5C39E', slate: '#718096', sky: '#5B7DB1', sand: '#E3D3B8', grey: '#C5CCD6', pos: '#147D64', neg: '#A63D40', amber: '#B7791F', mist: '#F4F6F9', line: '#E2E6ED' };
   var FONT = "Tajawal, 'Segoe UI', Arial, sans-serif", FONTH = "Almarai, Tajawal, Arial, sans-serif";
   window.WA = { C: C, charts: [], onLang: [] };
+  // ---------- theme (light / dark)
+  var LIGHT_C = Object.assign({}, C);
+  var DARK_C = { navy: '#8FB0DA', navy3: '#6E93C4', gold: '#CDAE6A', gold2: '#E0CDA0', slate: '#94A3B8', sky: '#7FA2D6', sand: '#CDBB98', grey: '#4B5A6E', pos: '#3DB08C', neg: '#E07A7E', amber: '#E0A752', mist: '#1A2636', line: '#2A384B' };
+  var TX = {};
+  function theme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function palette() {
+    var d = theme() === 'dark';
+    Object.assign(C, d ? DARK_C : LIGHT_C);
+    TX = d ? { tick: '#A3B1C4', grid: '#223044', legend: '#D5DDE8', tip: '#0B1522' } : { tick: '#5A6578', grid: '#EDF0F4', legend: '#16202E', tip: '#14243A' };
+    if (window.Chart) { Chart.defaults.color = TX.tick; Chart.defaults.borderColor = TX.grid; }
+  }
+  function themeLabels() {
+    var d = theme() === 'dark', ar = WA.lang === 'ar';
+    var lab = d ? (ar ? 'الوضع الفاتح' : 'Light mode') : (ar ? 'الوضع الداكن' : 'Dark mode');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', lab); b.title = lab; b.setAttribute('aria-pressed', d ? 'true' : 'false'); });
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#0B131D' : '#14243A';
+  }
+  function setTheme(t, save) {
+    root.setAttribute('data-theme', t);
+    if (save) { try { localStorage.setItem('wa-theme', t); } catch (e) {} }
+    palette(); themeLabels();
+    WA.onLang.forEach(function (f) { f(WA.lang); });
+    renderCharts();
+  }
+  WA.theme = theme; palette();
 
   function getLang() {
     var q = new URLSearchParams(location.search).get('lang');
@@ -18,7 +43,7 @@
     WA.lang = l;
     document.querySelectorAll('option[data-en]').forEach(function (o) { o.textContent = o.getAttribute('data-' + l); });
     WA.onLang.forEach(function (f) { f(l); });
-    renderCharts();
+    renderCharts(); themeLabels();
   }
   WA.L = function (v) { return v && typeof v === 'object' && !Array.isArray(v) && ('en' in v) ? v[WA.lang] : v; };
 
@@ -40,7 +65,7 @@
   };
 
   // ---------- charts
-  function axisTitle(o) { return o && o.title ? { display: true, text: WA.L(o.title), color: '#5A6578', font: { family: FONT, size: 12 } } : { display: false }; }
+  function axisTitle(o) { return o && o.title ? { display: true, text: WA.L(o.title), color: TX.tick, font: { family: FONT, size: 12 } } : { display: false }; }
   function build(spec) {
     var ar = WA.lang === 'ar';
     var labels = WA.L(spec.labels);
@@ -67,19 +92,19 @@
     var horizontal = spec.indexAxis === 'y';
     var scales = {};
     var valAxis = horizontal ? 'x' : 'y', catAxis = horizontal ? 'y' : 'x';
-    scales[catAxis] = { stacked: !!spec.stacked, grid: { display: false }, ticks: { color: '#5A6578', font: { family: FONT, size: 12 } } };
-    scales[valAxis] = { stacked: !!spec.stacked, beginAtZero: spec.y && spec.y.zero === false ? false : true, min: spec.y && spec.y.min, max: spec.y && spec.y.max, grid: { color: '#EDF0F4' }, border: { display: false },
-      ticks: { color: '#5A6578', font: { family: FONT, size: 12 }, callback: function (v) { return WA.fmt(v, yf === 'pct' ? 'pct0' : (yf === 'num' ? 'k' : yf)); } }, title: axisTitle(spec.y) };
+    scales[catAxis] = { stacked: !!spec.stacked, grid: { display: false }, ticks: { color: TX.tick, font: { family: FONT, size: 12 } } };
+    scales[valAxis] = { stacked: !!spec.stacked, beginAtZero: spec.y && spec.y.zero === false ? false : true, min: spec.y && spec.y.min, max: spec.y && spec.y.max, grid: { color: TX.grid }, border: { display: false },
+      ticks: { color: TX.tick, font: { family: FONT, size: 12 }, callback: function (v) { return WA.fmt(v, yf === 'pct' ? 'pct0' : (yf === 'num' ? 'k' : yf)); } }, title: axisTitle(spec.y) };
     if (spec.y1) scales.y1 = { position: 'right', beginAtZero: spec.y1.zero === false ? false : true, min: spec.y1.min, max: spec.y1.max, grid: { display: false }, border: { display: false },
-      ticks: { color: '#5A6578', font: { family: FONT, size: 12 }, callback: function (v) { return WA.fmt(v, y1f === 'pct' ? 'pct0' : y1f); } }, title: axisTitle(spec.y1) };
+      ticks: { color: TX.tick, font: { family: FONT, size: 12 }, callback: function (v) { return WA.fmt(v, y1f === 'pct' ? 'pct0' : y1f); } }, title: axisTitle(spec.y1) };
     return {
       type: type, data: { labels: labels, datasets: datasets },
       options: {
         indexAxis: spec.indexAxis || 'x', responsive: true, maintainAspectRatio: false, animation: WA.print ? false : { duration: 700 },
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { display: spec.type !== 'waterfall' && datasets.length > 1, position: 'bottom', rtl: ar, labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, color: '#16202E', font: { family: FONT, size: 13 } } },
-          tooltip: { rtl: ar, backgroundColor: '#14243A', titleFont: { family: FONTH }, bodyFont: { family: FONT }, callbacks: {
+          legend: { display: spec.type !== 'waterfall' && datasets.length > 1, position: 'bottom', rtl: ar, labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, color: TX.legend, font: { family: FONT, size: 13 } } },
+          tooltip: { rtl: ar, backgroundColor: TX.tip, titleFont: { family: FONTH }, bodyFont: { family: FONT }, callbacks: {
             label: function (ctx) {
               var ds = ctx.dataset, raw = ctx.raw, f = ds.yAxisID === 'y1' ? y1f : yf;
               if (Array.isArray(raw)) { var d = raw[1] - raw[0]; return ' ' + WA.fmt(spec.type === 'waterfall' && spec.steps[ctx.dataIndex].kind === 'total' ? raw[1] : d, f); }
@@ -105,9 +130,19 @@
   // ---------- UI
   function ready() {
     WA.print = /print=1/.test(location.search);
+    if (WA.print && theme() === 'dark') { root.setAttribute('data-theme', 'light'); }
+    palette();
     document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(WA.lang === 'ar' ? 'en' : 'ar', true); });
     });
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark', true); });
+    });
+    try {
+      var mq = matchMedia('(prefers-color-scheme: dark)');
+      var follow = function (e) { var saved = null; try { saved = localStorage.getItem('wa-theme'); } catch (x) {} if (!saved && !WA.print) setTheme(e.matches ? 'dark' : 'light', false); };
+      if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+    } catch (e) {}
     var menu = document.querySelector('.menu'), nav = document.querySelector('.nav');
     if (menu) menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
     if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
