@@ -1,18 +1,18 @@
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
-  var C = { navy: '#14243A', navy3: '#294766', gold: '#B99A5B', gold2: '#D5C39E', slate: '#718096', sky: '#5B7DB1', sand: '#E3D3B8', grey: '#C5CCD6', pos: '#147D64', neg: '#A63D40', amber: '#B7791F', mist: '#F4F6F9', line: '#E2E6ED' };
+  var C = { navy: '#0B1B3F', navy3: '#2F5BB7', gold: '#0F9D8A', gold2: '#7CE3B5', slate: '#6B7A99', sky: '#4A8FE7', sand: '#B9C7E6', grey: '#C9D2E3', pos: '#12806A', neg: '#C2414B', amber: '#C98A16', mist: '#EEF2F8', line: '#E1E7F0' };
   var FONT = "Tajawal, 'Segoe UI', Arial, sans-serif", FONTH = "Almarai, Tajawal, Arial, sans-serif";
   window.WA = { C: C, charts: [], onLang: [] };
   // ---------- theme (light / dark)
   var LIGHT_C = Object.assign({}, C);
-  var DARK_C = { navy: '#8FB0DA', navy3: '#6E93C4', gold: '#CDAE6A', gold2: '#E0CDA0', slate: '#94A3B8', sky: '#7FA2D6', sand: '#CDBB98', grey: '#4B5A6E', pos: '#3DB08C', neg: '#E07A7E', amber: '#E0A752', mist: '#1A2636', line: '#2A384B' };
+  var DARK_C = { navy: '#5CC8F0', navy3: '#4A8FE7', gold: '#7CE3B5', gold2: '#B7F2D6', slate: '#8EA0C2', sky: '#7FB8F5', sand: '#A98BF5', grey: '#2C4170', pos: '#4FD1A1', neg: '#F08A8F', amber: '#F2C26B', mist: '#13265A', line: '#22396E' };
   var TX = {};
   function theme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function palette() {
     var d = theme() === 'dark';
     Object.assign(C, d ? DARK_C : LIGHT_C);
-    TX = d ? { tick: '#A3B1C4', grid: '#223044', legend: '#D5DDE8', tip: '#0B1522' } : { tick: '#5A6578', grid: '#EDF0F4', legend: '#16202E', tip: '#14243A' };
+    TX = d ? { tick: '#A6B5D3', grid: '#1C3163', legend: '#E8EEF8', tip: '#050F27' } : { tick: '#55627C', grid: '#E9EEF5', legend: '#1D2A44', tip: '#0B1B3F' };
     if (window.Chart) { Chart.defaults.color = TX.tick; Chart.defaults.borderColor = TX.grid; }
   }
   function themeLabels() {
@@ -21,7 +21,7 @@
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', lab); b.title = lab; b.setAttribute('aria-pressed', d ? 'true' : 'false'); });
     var mode = 'system'; try { var sv = localStorage.getItem('wa-theme'); if (sv === 'dark' || sv === 'light') mode = sv; } catch (e) {}
     document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === mode ? 'true' : 'false'); });
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#0B131D' : '#14243A';
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#071433' : '#0B1B3F';
   }
   function setTheme(t, save) {
     root.setAttribute('data-theme', t);
