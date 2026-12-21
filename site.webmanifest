@@ -4,7 +4,7 @@
  "start_url": "/",
  "display": "standalone",
  "background_color": "#ffffff",
- "theme_color": "#0B1F3A",
+ "theme_color": "#081A1E",
  "icons": [
   {
    "src": "/assets/img/apple-touch-icon.png",

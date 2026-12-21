@@ -1,27 +1,27 @@
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
-  var C = { navy: '#0B1B3F', navy3: '#2F5BB7', gold: '#0F9D8A', gold2: '#7CE3B5', slate: '#6B7A99', sky: '#4A8FE7', sand: '#B9C7E6', grey: '#C9D2E3', pos: '#12806A', neg: '#C2414B', amber: '#C98A16', mist: '#EEF2F8', line: '#E1E7F0' };
-  var FONT = "Tajawal, 'Segoe UI', Arial, sans-serif", FONTH = "Almarai, Tajawal, Arial, sans-serif";
+  var C = { navy: '#0E3B3F', navy3: '#1F7A8C', gold: '#19B8A4', gold2: '#8FE9D9', slate: '#6B8583', sky: '#4A90C2', sand: '#A9A6DD', grey: '#C9DAD7', pos: '#12806A', neg: '#C2414B', amber: '#C98A16', mist: '#E8F1EF', line: '#D3E4E0' };
+  var FONT = "'IBM Plex Sans Arabic', 'Segoe UI', Arial, sans-serif", FONTH = FONT;
   window.WA = { C: C, charts: [], onLang: [] };
   // ---------- theme (light / dark)
   var LIGHT_C = Object.assign({}, C);
-  var DARK_C = { navy: '#5CC8F0', navy3: '#4A8FE7', gold: '#7CE3B5', gold2: '#B7F2D6', slate: '#8EA0C2', sky: '#7FB8F5', sand: '#A98BF5', grey: '#2C4170', pos: '#4FD1A1', neg: '#F08A8F', amber: '#F2C26B', mist: '#13265A', line: '#22396E' };
+  var DARK_C = { navy: '#27CDB7', navy3: '#5AA9E6', gold: '#8FE9D9', gold2: '#C2F5EC', slate: '#93B3B1', sky: '#7FB8F5', sand: '#9C95E0', grey: '#2A4A4C', pos: '#4FD1A1', neg: '#F08A8F', amber: '#F2C26B', mist: '#12292E', line: '#214648' };
   var TX = {};
   function theme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function palette() {
     var d = theme() === 'dark';
     Object.assign(C, d ? DARK_C : LIGHT_C);
-    TX = d ? { tick: '#A6B5D3', grid: '#1C3163', legend: '#E8EEF8', tip: '#050F27' } : { tick: '#55627C', grid: '#E9EEF5', legend: '#1D2A44', tip: '#0B1B3F' };
+    TX = d ? { tick: '#93B3B1', grid: '#1A3538', legend: '#EEF6F5', tip: '#061417' } : { tick: '#4A6664', grid: '#E3EEEC', legend: '#0E2A2D', tip: '#0A2427' };
     if (window.Chart) { Chart.defaults.color = TX.tick; Chart.defaults.borderColor = TX.grid; }
   }
   function themeLabels() {
     var d = theme() === 'dark', ar = WA.lang === 'ar';
     var lab = d ? (ar ? 'الوضع الفاتح' : 'Light mode') : (ar ? 'الوضع الداكن' : 'Dark mode');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-label', lab); b.title = lab; b.setAttribute('aria-pressed', d ? 'true' : 'false'); });
-    var mode = 'system'; try { var sv = localStorage.getItem('wa-theme'); if (sv === 'dark' || sv === 'light') mode = sv; } catch (e) {}
+    var mode = 'dark'; try { var sv = localStorage.getItem('wa-theme'); if (sv === 'dark' || sv === 'light' || sv === 'system') mode = sv; } catch (e) {}
     document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === mode ? 'true' : 'false'); });
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#071433' : '#0B1B3F';
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = d ? '#081A1E' : '#F3F8F7';
   }
   function setTheme(t, save) {
     root.setAttribute('data-theme', t);
@@ -144,7 +144,7 @@
       b.addEventListener('click', function () {
         var m = b.getAttribute('data-theme-set');
         if (m === 'system') {
-          try { localStorage.removeItem('wa-theme'); } catch (e) {}
+          try { localStorage.setItem('wa-theme', 'system'); } catch (e) {}
           var sys = false; try { sys = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
           setTheme(sys ? 'dark' : 'light', false);
         } else setTheme(m, true);
@@ -152,7 +152,7 @@
     });
     try {
       var mq = matchMedia('(prefers-color-scheme: dark)');
-      var follow = function (e) { var saved = null; try { saved = localStorage.getItem('wa-theme'); } catch (x) {} if (!saved && !WA.print) setTheme(e.matches ? 'dark' : 'light', false); };
+      var follow = function (e) { var saved = null; try { saved = localStorage.getItem('wa-theme'); } catch (x) {} if (saved === 'system' && !WA.print) setTheme(e.matches ? 'dark' : 'light', false); };
       if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
     } catch (e) {}
     var menu = document.querySelector('.menu'), nav = document.querySelector('.nav');
