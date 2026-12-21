@@ -605,7 +605,7 @@ html[data-theme=dark] .h-hero{background:var(--bg)}
 html[data-theme=dark] .btn-line:hover{background:var(--soft);color:var(--navy)}
 html[data-theme=dark] .plist a:hover{background:var(--soft)}
 
-/* ================= App theme: the same design system as the PROHUB app ================= */
+/* ================= App theme: dark teal design system ================= */
 /* Dark teal surfaces, one teal accent (#27CDB7), IBM Plex Sans Arabic, 20px cards, pill chips, dot status pills, initials tiles */
 :root{--f:'IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif;
 --accent:#27CDB7;--accent-hi:#44DEC5;--accent-lo:#19B8A4;--on-accent:#052224;
