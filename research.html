@@ -40,6 +40,7 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/chart.umd.min.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/cv.js"></script>
 <script>(function(){var q=document.getElementById('lib-q'),cs=document.querySelectorAll('.chip'),it=document.querySelectorAll('.li'),em=document.getElementById('lib-empty'),cat='all';
 function f(){var s=(q.value||'').trim().toLowerCase(),n=0;it.forEach(function(e){var ok=(cat==='all'||e.dataset.cats.split(' ').indexOf(cat)>=0)&&(!s||e.dataset.text.indexOf(s)>=0);e.hidden=!ok;if(ok)n++;});em.hidden=n>0;}
 cs.forEach(function(c){c.addEventListener('click',function(){cat=c.dataset.cat;cs.forEach(function(x){x.setAttribute('aria-pressed',x===c);});f();});});q.addEventListener('input',f);})();</script>
