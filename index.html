@@ -58,6 +58,7 @@ header a:hover,header button:hover{color:var(--ink)}
   <a class="opt" href="tools.html" data-ar="الأدوات">Tools</a>
   <a class="opt" href="#try" data-ar="جرّب بنفسك">Try it</a>
   <a href="#work" data-ar="المشاريع">Projects</a>
+  <a class="opt" href="#prohub">PROHUB</a>
   <a class="opt" href="#contact" data-ar="تواصل">Contact</a>
   <button id="lang" lang="ar">العربية</button>
 </div></header>
@@ -164,6 +165,20 @@ header a:hover,header button:hover{color:var(--ink)}
 </div></section>
 
 <style>
+#prohub{padding-block:clamp(40px,6vw,80px)}
+#prohub p+p{margin-top:12px}#prohub .btn{margin-top:22px}
+#prohub .note{font-size:15px}
+</style>
+<section id="prohub" class="wrap"><div class="step">
+  <div><i data-ar="مشروعي التقني">My technology project</i><h2 data-ar="بروهب، منصة حلول توظيفية">PROHUB, a recruitment solutions platform</h2>
+    <p data-ar="منصة سعودية بالعربية والإنجليزية تربط الباحثين عن عمل بالشركات ومسؤولي التوظيف. يرفع الباحث سيرته، فتتحول إلى ملف مهني يراجعه ويوافق عليه قبل التقديم.">A Saudi platform in Arabic and English that connects job seekers with companies and recruiters. Candidates upload a CV, and it becomes a career profile they review and approve before applying.</p>
+    <p data-ar="أقود المشروع كمؤسِّسة: &lt;strong&gt;استراتيجية المنتج، وتجربة المستخدم، والتطوير التقني&lt;/strong&gt;.">I lead it as founder: <strong>product strategy, user experience and technical development</strong>.</p>
+    <p class="note" data-ar="المنصة قيد التطوير، ولم تُطلق بعد.">In development, not launched yet.</p>
+    <a class="btn" href="https://www.linkedin.com/company/prohub-careers-sa" rel="noopener" data-ar="تابع بروهب على لينكدإن">Follow PROHUB on LinkedIn</a></div>
+  <div class="stage" data-s="prohub" role="img" aria-label="PROHUB connects job seekers with companies"></div>
+</div></section>
+
+<style>
 #about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);padding-block:clamp(56px,8vw,110px)}
 #about p{color:var(--soft);margin-top:14px;font-size:18px}
 dl{margin:0;display:grid}dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -225,6 +240,10 @@ const draw={
   ln(S,TEAL);ln(K,CORAL);o.fillStyle=INK;[1,4].forEach(i=>{for(let y=Y(S[i])+18;y<Y(K[i])-14;y+=11)o.fillRect(X(i)-1.5,y,3,5)});
   const s=Math.min(28,w/15);txt(T[L].sales,X(2),Y(S[2])-34,s,TEAL);txt(T[L].cost,X(2),Y(K[2])+36,s,CORAL)},
  gain(w,h){const s=Math.min(h*.5,w*.36);txt('+65',w/2,h*.42,s,TEAL);txt(T[L].k,w/2,h*.42+s*.72,Math.min(s*.26,46))},
+ prohub(w,h){const s=Math.min(w*.235,h*.3),u=Math.min(w*.1,h*.13),y=h*.74,a=w*.2,b=w*.8;txt('PROHUB',w/2,h*.3,s,TEAL);
+  o.fillStyle=INK;o.beginPath();o.arc(a,y-u*.62,u*.46,0,7);o.fill();o.beginPath();o.arc(a,y+u,u*.95,Math.PI,0);o.fill();
+  o.lineWidth=u*.2;o.strokeStyle=INK;o.strokeRect(b-u*.36,y-u*.82,u*.72,u*.5);o.beginPath();o.roundRect(b-u,y-u*.42,u*2,u*1.42,u*.2);o.fill();o.clearRect(b-u,y+u*.12,u*2,u*.14);
+  o.strokeStyle=TEAL;o.lineWidth=5;o.beginPath();o.moveTo(a+u*1.5,y);o.bezierCurveTo(w*.4,y-h*.13,w*.6,y+h*.13,b-u*1.5,y);o.stroke();o.fillStyle=TEAL;[a+u*1.5,w/2,b-u*1.5].forEach(x=>{o.beginPath();o.arc(x,y,9,0,7);o.fill()})},
  profit(w,h){fit([(profit<0?'−':'')+Math.abs(profit).toLocaleString('en-US')],w,h*1.2,profit<0?CORAL:TEAL)}
 };
 function sample(name,w,h,max){
@@ -291,7 +310,7 @@ $('#reset').onclick=()=>{ids.forEach((i,n)=>$('#'+i).value=def[n]);calc()};
 
 /* ---- language ---- */
 const tr=$$('[data-ar]').map(e=>[e,e.dataset.ar,e.innerHTML]);
-const AL=['Every decision starts with a number','Scattered figures','Table of sales and costs for six months, thousands of riyals','Profit bars: 94, 64, 114, 132, 82, 150 thousand riyals','Sales and cost lines over six months','65 thousand riyals gained','Monthly profit','What is your next number?'],AA=['كل قرار يبدأ برقم','أرقام مبعثرة','جدول المبيعات والتكاليف لستة أشهر بآلاف الريالات','أعمدة الربح: 94، 64، 114، 132، 82، 150 ألف ريال','خط المبيعات وخط التكلفة عبر ستة أشهر','زيادة 65 ألف ريال','الربح الشهري','ما رقمك القادم؟'];
+const AL=['Every decision starts with a number','Scattered figures','Table of sales and costs for six months, thousands of riyals','Profit bars: 94, 64, 114, 132, 82, 150 thousand riyals','Sales and cost lines over six months','65 thousand riyals gained','Monthly profit','PROHUB connects job seekers with companies','What is your next number?'],AA=['كل قرار يبدأ برقم','أرقام مبعثرة','جدول المبيعات والتكاليف لستة أشهر بآلاف الريالات','أعمدة الربح: 94، 64، 114، 132، 82، 150 ألف ريال','خط المبيعات وخط التكلفة عبر ستة أشهر','زيادة 65 ألف ريال','الربح الشهري','بروهب تربط الباحثين عن عمل بالشركات','ما رقمك القادم؟'];
 function lang(l){L=l;const R=document.documentElement;document.title=R.getAttribute('data-title-'+l);$('#cv').href='cv/Wojood-Alharbi-CV-'+l.toUpperCase()+'.pdf';const e=l=='en'?1:0;document.documentElement.lang=l;document.documentElement.dir=e?'ltr':'rtl';
  tr.forEach(x=>x[0].innerHTML=x[1+e]);stages.forEach((s,i)=>s.setAttribute('aria-label',(e?AL:AA)[i]));
  $('#lang').textContent=e?'العربية':'English';$('#lang').lang=e?'ar':'en';
