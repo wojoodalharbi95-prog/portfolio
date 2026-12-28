@@ -164,14 +164,13 @@ header a:hover,header button:hover{color:var(--ink)}
 </section>
 
 <style>
-#work{background:var(--teal);color:#04211f;padding-block:clamp(48px,7vw,92px)}
-#work ul{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid #04211f}
-#work li a{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:4px 24px;align-items:center;padding:18px 0;border-bottom:1px solid #04211f66;text-decoration:none}
-#work h3{font-size:clamp(19px,2.2vw,25px)}#work li span{font-size:16px}
-#work li svg{width:26px;height:26px;transition:transform .2s}#work li a:hover svg{transform:translateX(-6px)}[dir=ltr] #work li svg{transform:scaleX(-1)}[dir=ltr] #work li a:hover svg{transform:scaleX(-1) translateX(-6px)}
-#work .more{margin-top:26px;border-color:#04211f;background:#04211f;color:var(--ink)}
-#work .note{color:#04211f;margin-top:16px}
-#work :focus-visible{outline-color:#04211f}
+#work{background:#0b2429;color:var(--ink);border-block:1px solid #17343a;padding-block:clamp(48px,7vw,92px)}
+#work ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid #2b4d52}
+#work li a{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:4px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+#work h3{font-size:clamp(19px,2.2vw,25px)}#work li span{font-size:16px;color:var(--soft)}#work li a:hover h3{color:var(--teal)}
+#work li svg{color:var(--teal);width:26px;height:26px;transition:transform .2s}#work li a:hover svg{transform:translateX(-6px)}[dir=ltr] #work li svg{transform:scaleX(-1)}[dir=ltr] #work li a:hover svg{transform:scaleX(-1) translateX(-6px)}
+#work .more{margin-top:26px;border-color:var(--teal);color:var(--ink)}
+#work .note{color:var(--soft);margin-top:16px}
 @media(max-width:700px){#work li a{grid-template-columns:minmax(0,1fr) auto}#work li span{grid-row:2}#work li svg{grid-row:1/3;grid-column:2}}
 </style>
 <section id="work"><div class="wrap">
