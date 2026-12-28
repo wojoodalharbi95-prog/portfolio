@@ -311,7 +311,7 @@ $('#reset').onclick=()=>{ids.forEach((i,n)=>$('#'+i).value=def[n]);calc()};
 /* ---- language ---- */
 const tr=$$('[data-ar]').map(e=>[e,e.dataset.ar,e.innerHTML]);
 const AL=['Every decision starts with a number','Scattered figures','Table of sales and costs for six months, thousands of riyals','Profit bars: 94, 64, 114, 132, 82, 150 thousand riyals','Sales and cost lines over six months','65 thousand riyals gained','Monthly profit','PROHUB connects job seekers with companies','What is your next number?'],AA=['كل قرار يبدأ برقم','أرقام مبعثرة','جدول المبيعات والتكاليف لستة أشهر بآلاف الريالات','أعمدة الربح: 94، 64، 114، 132، 82، 150 ألف ريال','خط المبيعات وخط التكلفة عبر ستة أشهر','زيادة 65 ألف ريال','الربح الشهري','بروهب تربط الباحثين عن عمل بالشركات','ما رقمك القادم؟'];
-function lang(l){L=l;const R=document.documentElement;document.title=R.getAttribute('data-title-'+l);const e=l=='en'?1:0;document.documentElement.lang=l;document.documentElement.dir=e?'ltr':'rtl';
+function lang(l){L=l;const R=document.documentElement;document.title=R.getAttribute('data-title-'+l);$('#cv').href='cv/Wojood-Alharbi-CV'+(l=='ar'?'-AR':'')+'.pdf';const e=l=='en'?1:0;document.documentElement.lang=l;document.documentElement.dir=e?'ltr':'rtl';
  tr.forEach(x=>x[0].innerHTML=x[1+e]);stages.forEach((s,i)=>s.setAttribute('aria-label',(e?AL:AA)[i]));
  $('#lang').textContent=e?'العربية':'English';$('#lang').lang=e?'ar':'en';
  $('#list').innerHTML=P.map(p=>`<li><a href="projects/${p[0]}.html"><h3>${p[1+e*2]}</h3><span>${p[2+e*2]}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></a></li>`).join('');
