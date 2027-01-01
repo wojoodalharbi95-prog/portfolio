@@ -757,3 +757,9 @@ html[data-theme=dark] .ff-bar.mkt{background:#4E6B6A}
 html[data-theme=dark] .rchip.low{background:#2F7D5B}html[data-theme=dark] .rchip.med{background:#8A6414}html[data-theme=dark] .rchip.high{background:#B85C1F}html[data-theme=dark] .rchip.crit{background:#A63D40}
 html[data-theme=dark] .rchip.out{box-shadow:0 0 0 2px #061417,0 0 0 3.5px rgba(238,246,245,.6)}
 .rchip.med{background:#8A6414}
+
+/* portrait beside the About page heading */
+.phero-me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.me-p{margin:0}
+html .phero-me .me-p img{display:block;width:100%;height:auto;border-radius:24px!important;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+@media (max-width:900px){.phero-me .wrap{grid-template-columns:minmax(0,1fr)}.me-p{max-width:320px}}
